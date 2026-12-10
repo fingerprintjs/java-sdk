@@ -23,8 +23,11 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   LabelsInner.JSON_PROPERTY_LABEL,
+  LabelsInner.JSON_PROPERTY_CATEGORY,
   LabelsInner.JSON_PROPERTY_PREDICTION,
-  LabelsInner.JSON_PROPERTY_ML_SCORE
+  LabelsInner.JSON_PROPERTY_ML_SCORE,
+  LabelsInner.JSON_PROPERTY_VERSION,
+  LabelsInner.JSON_PROPERTY_THRESHOLD
 })
 @JsonTypeName("Labels_inner")
 @jakarta.annotation.Generated(
@@ -34,11 +37,20 @@ public class LabelsInner {
   public static final String JSON_PROPERTY_LABEL = "label";
   @jakarta.annotation.Nonnull private String label;
 
+  public static final String JSON_PROPERTY_CATEGORY = "category";
+  @jakarta.annotation.Nullable private String category;
+
   public static final String JSON_PROPERTY_PREDICTION = "prediction";
   @jakarta.annotation.Nullable private Boolean prediction;
 
   public static final String JSON_PROPERTY_ML_SCORE = "ml_score";
   @jakarta.annotation.Nullable private Double mlScore;
+
+  public static final String JSON_PROPERTY_VERSION = "version";
+  @jakarta.annotation.Nullable private String version;
+
+  public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nullable private Double threshold;
 
   public LabelsInner() {}
 
@@ -62,6 +74,28 @@ public class LabelsInner {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setLabel(@jakarta.annotation.Nonnull String label) {
     this.label = label;
+  }
+
+  public LabelsInner category(@jakarta.annotation.Nullable String category) {
+    this.category = category;
+    return this;
+  }
+
+  /**
+   * The fraud category of the label, chosen when the label was created, for example `payment_fraud` or `account_takeover`.
+   * @return category
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getCategory() {
+    return category;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCategory(@jakarta.annotation.Nullable String category) {
+    this.category = category;
   }
 
   public LabelsInner prediction(@jakarta.annotation.Nullable Boolean prediction) {
@@ -110,6 +144,52 @@ public class LabelsInner {
     this.mlScore = mlScore;
   }
 
+  public LabelsInner version(@jakarta.annotation.Nullable String version) {
+    this.version = version;
+    return this;
+  }
+
+  /**
+   * The version of the model that produced this prediction. Each label has a separate model for each platform (web, iOS and Android) with its own version, so compare versions only for the same label and platform.
+   * @return version
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getVersion() {
+    return version;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVersion(@jakarta.annotation.Nullable String version) {
+    this.version = version;
+  }
+
+  public LabelsInner threshold(@jakarta.annotation.Nullable Double threshold) {
+    this.threshold = threshold;
+    return this;
+  }
+
+  /**
+   * The threshold this prediction used. `prediction` is `true` when `ml_score` is greater than or equal to `threshold`. You can change the threshold for each label in the Dashboard.
+   * minimum: 0
+   * maximum: 1
+   * @return threshold
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getThreshold() {
+    return threshold;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setThreshold(@jakarta.annotation.Nullable Double threshold) {
+    this.threshold = threshold;
+  }
+
   /**
    * Return true if this Labels_inner object is equal to o.
    */
@@ -123,13 +203,16 @@ public class LabelsInner {
     }
     LabelsInner labelsInner = (LabelsInner) o;
     return Objects.equals(this.label, labelsInner.label)
+        && Objects.equals(this.category, labelsInner.category)
         && Objects.equals(this.prediction, labelsInner.prediction)
-        && Objects.equals(this.mlScore, labelsInner.mlScore);
+        && Objects.equals(this.mlScore, labelsInner.mlScore)
+        && Objects.equals(this.version, labelsInner.version)
+        && Objects.equals(this.threshold, labelsInner.threshold);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(label, prediction, mlScore);
+    return Objects.hash(label, category, prediction, mlScore, version, threshold);
   }
 
   @Override
@@ -137,8 +220,11 @@ public class LabelsInner {
     StringBuilder sb = new StringBuilder();
     sb.append("class LabelsInner {\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    prediction: ").append(toIndentedString(prediction)).append("\n");
     sb.append("    mlScore: ").append(toIndentedString(mlScore)).append("\n");
+    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("}");
     return sb.toString();
   }
