@@ -15,6 +15,15 @@ import com.fingerprint.v4.model.ErrorResponse;
 import com.fingerprint.v4.model.Event;
 import com.fingerprint.v4.model.EventRuleAction;
 import com.fingerprint.v4.model.EventSearch;
+import com.fingerprint.v4.model.LabelSubmission;
+import com.fingerprint.v4.model.LabelSubmissionBulkEvent;
+import com.fingerprint.v4.model.LabelSubmissionBulkRequest;
+import com.fingerprint.v4.model.LabelSubmissionBulkResult;
+import com.fingerprint.v4.model.LabelSubmissionEventRequest;
+import com.fingerprint.v4.model.LabelSubmissionEventResult;
+import com.fingerprint.v4.model.LabelSubmissionSearch;
+import com.fingerprint.v4.model.LabelSubmissionUploadDestination;
+import com.fingerprint.v4.model.LabelSubmissionUploadRequest;
 import com.fingerprint.v4.sdk.JSON;
 import java.io.File;
 import java.io.IOException;
@@ -22,7 +31,10 @@ import java.io.InputStream;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -37,6 +49,7 @@ public class SerializationTest {
   private static final String ERRORS_DIR = "mocks/errors";
   private static final String EVENTS_DIR = "mocks/events";
   private static final String EVENTS_SEARCH_DIR = "mocks/events/search";
+  private static final String LABELS_DIR = "mocks/labels";
 
   private InputStream getFileAsIOStream(final String fileName) {
     InputStream ioStream = this.getClass().getClassLoader().getResourceAsStream(fileName);
@@ -200,6 +213,102 @@ public class SerializationTest {
 
                       getMapper().writeValueAsString(eventSearch);
                     }));
+  }
+
+  @Test
+  public void allLabelsMocksAreTested() {
+    Map<String, Class<?>> testedMocks =
+        Map.of(
+            "labels.json", LabelSubmissionEventRequest.class,
+            "labels_200.json", LabelSubmissionEventResult.class,
+            "labels_422_rejected.json", LabelSubmissionEventResult.class,
+            "bulk.json", LabelSubmissionBulkRequest.class,
+            "bulk_202.json", LabelSubmissionBulkResult.class,
+            "bulk_422_rejected.json", LabelSubmissionBulkResult.class,
+            "upload.json", LabelSubmissionUploadRequest.class,
+            "upload_200.json", LabelSubmissionUploadDestination.class,
+            "label_submission_200.json", LabelSubmission.class,
+            "label_submissions_200.json", LabelSubmissionSearch.class);
+
+    assertEquals(
+        new HashSet<>(listMockFileNames(LABELS_DIR, name -> true)),
+        testedMocks.keySet(),
+        "Every mock in " + LABELS_DIR + " must have a deserialization test");
+  }
+
+  @Test
+  public void deserializeLabelSubmissionEventRequest() throws IOException {
+    LabelSubmissionEventRequest request =
+        readLabelsMock("labels.json", LabelSubmissionEventRequest.class);
+
+    assertEquals("1735401600000.AbCdEf", request.getEventId());
+  }
+
+  @Test
+  public void deserializeLabelSubmissionEventResult() throws IOException {
+    LabelSubmissionEventResult applied =
+        readLabelsMock("labels_200.json", LabelSubmissionEventResult.class);
+    LabelSubmissionEventResult rejected =
+        readLabelsMock("labels_422_rejected.json", LabelSubmissionEventResult.class);
+
+    assertEquals("1735401600000.AbCdEf", applied.getEventId());
+    assertEquals("1735401600000.AbCdEf", rejected.getEventId());
+  }
+
+  @Test
+  public void deserializeLabelSubmissionBulkRequest() throws IOException {
+    LabelSubmissionBulkRequest request =
+        readLabelsMock("bulk.json", LabelSubmissionBulkRequest.class);
+
+    assertEquals(
+        List.of("1735401600000.AbCdEf", "1735401600000.gHiJkL"),
+        request.getEvents().stream()
+            .map(LabelSubmissionBulkEvent::getEventId)
+            .collect(Collectors.toList()));
+  }
+
+  @Test
+  public void deserializeLabelSubmissionBulkResult() throws IOException {
+    LabelSubmissionBulkResult queued =
+        readLabelsMock("bulk_202.json", LabelSubmissionBulkResult.class);
+    LabelSubmissionBulkResult rejected =
+        readLabelsMock("bulk_422_rejected.json", LabelSubmissionBulkResult.class);
+
+    assertNotNull(queued);
+    assertEquals(
+        Set.of("1735401600000.AbCdEf", "1786370410000.Zq8RtY"), rejected.getErrors().keySet());
+  }
+
+  @Test
+  public void deserializeLabelSubmissionUploadRequest() throws IOException {
+    assertNotNull(readLabelsMock("upload.json", LabelSubmissionUploadRequest.class));
+  }
+
+  @Test
+  public void deserializeLabelSubmissionUploadDestination() throws IOException {
+    assertNotNull(readLabelsMock("upload_200.json", LabelSubmissionUploadDestination.class));
+  }
+
+  @Test
+  public void deserializeLabelSubmission() throws IOException {
+    LabelSubmission submission = readLabelsMock("label_submission_200.json", LabelSubmission.class);
+
+    assertEquals(
+        Set.of("1786370416000.Zx9Qw2", "1786370412345.Pk3Ld8"), submission.getErrors().keySet());
+  }
+
+  @Test
+  public void deserializeLabelSubmissionSearch() throws IOException {
+    LabelSubmissionSearch search =
+        readLabelsMock("label_submissions_200.json", LabelSubmissionSearch.class);
+
+    assertEquals(2, search.getSubmissions().size());
+  }
+
+  private <T> T readLabelsMock(String fileName, Class<T> modelClass) throws IOException {
+    return JSON.getDefault()
+        .getMapper()
+        .readValue(getFileAsIOStream(LABELS_DIR + "/" + fileName), modelClass);
   }
 
   private List<String> listMockFileNames(String directoryName, Predicate<String> fileNameFilter) {

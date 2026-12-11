@@ -6,6 +6,15 @@ import com.fingerprint.v4.model.BotInfoIdentity;
 import com.fingerprint.v4.model.Event;
 import com.fingerprint.v4.model.EventSearch;
 import com.fingerprint.v4.model.EventUpdate;
+import com.fingerprint.v4.model.LabelSubmission;
+import com.fingerprint.v4.model.LabelSubmissionBulkRequest;
+import com.fingerprint.v4.model.LabelSubmissionBulkResult;
+import com.fingerprint.v4.model.LabelSubmissionEventRequest;
+import com.fingerprint.v4.model.LabelSubmissionEventResult;
+import com.fingerprint.v4.model.LabelSubmissionSearch;
+import com.fingerprint.v4.model.LabelSubmissionStatus;
+import com.fingerprint.v4.model.LabelSubmissionUploadDestination;
+import com.fingerprint.v4.model.LabelSubmissionUploadRequest;
 import com.fingerprint.v4.model.SearchEventsBot;
 import com.fingerprint.v4.model.SearchEventsBotInfo;
 import com.fingerprint.v4.model.SearchEventsIncrementalIdentificationStatus;
@@ -323,6 +332,229 @@ public class FingerprintApi {
 
     return apiClient.invokeAPI(
         "FingerprintApi.getEvent",
+        localVarPath,
+        "GET",
+        localVarQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType,
+        false);
+  }
+
+  /**
+   * Get a label submission
+   * Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code.
+   * @param sourceId The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`. (required) A value that is not a valid identifier is rejected with an {@link ApiException} before a request is sent.
+   * @return LabelSubmission
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Not found. The label submission does not exist. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public LabelSubmission getLabelSubmission(String sourceId) throws ApiException {
+    return getLabelSubmissionWithHttpInfo(sourceId).getData();
+  }
+
+  /**
+   * Get a label submission
+   * Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code.
+   * @param sourceId The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`. (required) A value that is not a valid identifier is rejected with an {@link ApiException} before a request is sent.
+   * @return ApiResponse<LabelSubmission>
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Not found. The label submission does not exist. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<LabelSubmission> getLabelSubmissionWithHttpInfo(String sourceId)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'sourceId' is set
+    if (sourceId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'sourceId' when calling getLabelSubmission");
+    }
+
+    // verify the path parameter 'sourceId' is a valid identifier
+    String escapedSourceId = apiClient.escapeString(sourceId.toString());
+    if (escapedSourceId.equals(".") || escapedSourceId.equals("..")) {
+      throw new ApiException(
+          "invalid value \"" + escapedSourceId + "\" for path parameter sourceId");
+    }
+
+    // create path and map variables
+    String localVarPath =
+        "/label-submissions/{source_id}".replaceAll("\\{" + "source_id" + "\\}", escapedSourceId);
+
+    // query params
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    localVarQueryParams.add(new Pair("ii", INTEGRATION_INFO));
+
+    final String localVarAccept = apiClient.selectHeaderAccept("application/json");
+    final String localVarContentType = apiClient.selectHeaderContentType();
+    String[] localVarAuthNames = new String[] {"bearerAuth"};
+
+    GenericType<LabelSubmission> localVarReturnType = new GenericType<LabelSubmission>() {};
+
+    return apiClient.invokeAPI(
+        "FingerprintApi.getLabelSubmission",
+        localVarPath,
+        "GET",
+        localVarQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType,
+        false);
+  }
+
+  public static class ListLabelSubmissionsOptionalParams {
+    private List<LabelSubmissionStatus> status;
+    private Integer limit;
+    private String paginationKey;
+
+    /**
+     * getter for status - Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.
+     */
+    public List<LabelSubmissionStatus> getStatus() {
+      return status;
+    }
+
+    /**
+     * setter for status - Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.
+     */
+    public ListLabelSubmissionsOptionalParams setStatus(List<LabelSubmissionStatus> status) {
+      this.status = status;
+      return this;
+    }
+
+    /**
+     * getter for limit - The maximum number of results returned. Defaults to 10, and must be no more than 100.
+     */
+    public Integer getLimit() {
+      return limit;
+    }
+
+    /**
+     * setter for limit - The maximum number of results returned. Defaults to 10, and must be no more than 100.
+     */
+    public ListLabelSubmissionsOptionalParams setLimit(Integer limit) {
+      this.limit = limit;
+      return this;
+    }
+
+    /**
+     * getter for paginationKey - The opaque pagination key from a previous response, to get the next page of results.
+     */
+    public String getPaginationKey() {
+      return paginationKey;
+    }
+
+    /**
+     * setter for paginationKey - The opaque pagination key from a previous response, to get the next page of results.
+     */
+    public ListLabelSubmissionsOptionalParams setPaginationKey(String paginationKey) {
+      this.paginationKey = paginationKey;
+      return this;
+    }
+  }
+
+  /**
+   * List label submissions
+   * Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors.
+   * @param listLabelSubmissionsOptionalParams Object containing optional parameters for API method.  (optional)
+   * @return LabelSubmissionSearch
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. A query parameter is not valid. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public LabelSubmissionSearch listLabelSubmissions(
+      ListLabelSubmissionsOptionalParams listLabelSubmissionsOptionalParams) throws ApiException {
+    return listLabelSubmissionsWithHttpInfo(listLabelSubmissionsOptionalParams).getData();
+  }
+
+  /**
+   * List label submissions
+   * Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors.
+   * @param listLabelSubmissionsOptionalParams Object containing optional parameters for API method.  (optional)
+   * @return ApiResponse<LabelSubmissionSearch>
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. A query parameter is not valid. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<LabelSubmissionSearch> listLabelSubmissionsWithHttpInfo(
+      ListLabelSubmissionsOptionalParams listLabelSubmissionsOptionalParams) throws ApiException {
+    Object localVarPostBody = null;
+
+    // create path and map variables
+    String localVarPath = "/label-submissions";
+
+    // query params
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    localVarQueryParams.add(new Pair("ii", INTEGRATION_INFO));
+    if (listLabelSubmissionsOptionalParams != null) {
+      localVarQueryParams.addAll(
+          apiClient.parameterToPairs(
+              "multi", "status", listLabelSubmissionsOptionalParams.getStatus()));
+      localVarQueryParams.addAll(
+          apiClient.parameterToPairs("", "limit", listLabelSubmissionsOptionalParams.getLimit()));
+      localVarQueryParams.addAll(
+          apiClient.parameterToPairs(
+              "", "pagination_key", listLabelSubmissionsOptionalParams.getPaginationKey()));
+    }
+
+    final String localVarAccept = apiClient.selectHeaderAccept("application/json");
+    final String localVarContentType = apiClient.selectHeaderContentType();
+    String[] localVarAuthNames = new String[] {"bearerAuth"};
+
+    GenericType<LabelSubmissionSearch> localVarReturnType =
+        new GenericType<LabelSubmissionSearch>() {};
+
+    return apiClient.invokeAPI(
+        "FingerprintApi.listLabelSubmissions",
         localVarPath,
         "GET",
         localVarQueryParams,
@@ -1477,8 +1709,266 @@ public class FingerprintApi {
   }
 
   /**
+   * Start a Fraud Labels upload
+   * Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed.
+   * @param labelSubmissionUploadRequest  (required)
+   * @return LabelSubmissionUploadDestination
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public LabelSubmissionUploadDestination startFraudLabelsUpload(
+      LabelSubmissionUploadRequest labelSubmissionUploadRequest) throws ApiException {
+    return startFraudLabelsUploadWithHttpInfo(labelSubmissionUploadRequest).getData();
+  }
+
+  /**
+   * Start a Fraud Labels upload
+   * Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed.
+   * @param labelSubmissionUploadRequest  (required)
+   * @return ApiResponse<LabelSubmissionUploadDestination>
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid. </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<LabelSubmissionUploadDestination> startFraudLabelsUploadWithHttpInfo(
+      LabelSubmissionUploadRequest labelSubmissionUploadRequest) throws ApiException {
+    Object localVarPostBody = labelSubmissionUploadRequest;
+
+    // verify the required parameter 'labelSubmissionUploadRequest' is set
+    if (labelSubmissionUploadRequest == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'labelSubmissionUploadRequest' when calling startFraudLabelsUpload");
+    }
+
+    // create path and map variables
+    String localVarPath = "/labels/upload";
+
+    // query params
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    localVarQueryParams.add(new Pair("ii", INTEGRATION_INFO));
+
+    final String localVarAccept = apiClient.selectHeaderAccept("application/json");
+    final String localVarContentType = apiClient.selectHeaderContentType("application/json");
+    String[] localVarAuthNames = new String[] {"bearerAuth"};
+
+    GenericType<LabelSubmissionUploadDestination> localVarReturnType =
+        new GenericType<LabelSubmissionUploadDestination>() {};
+
+    return apiClient.invokeAPI(
+        "FingerprintApi.startFraudLabelsUpload",
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType,
+        false);
+  }
+
+  /**
+   * Submit a batch of Fraud Labels
+   * Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload.
+   * @param labelSubmissionBulkRequest  (required)
+   * @return LabelSubmissionBulkResult
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 202 </td><td> Accepted. The submission passed validation and has been queued. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid: a required field is missing or mistyped, or there are more than 1,000 events.  </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Unprocessable. The payload is well-formed, but some of its events can&#39;t be labelled (e.g. an &#x60;event_id&#x60; that&#39;s too old, or one that appears more than once). Nothing in the submission was queued: &#x60;status&#x60; is &#x60;rejected&#x60;, and &#x60;errors&#x60; describes every event at fault, so they can all be fixed at once.  </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public LabelSubmissionBulkResult submitBulkFraudLabels(
+      LabelSubmissionBulkRequest labelSubmissionBulkRequest) throws ApiException {
+    return submitBulkFraudLabelsWithHttpInfo(labelSubmissionBulkRequest).getData();
+  }
+
+  /**
+   * Submit a batch of Fraud Labels
+   * Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload.
+   * @param labelSubmissionBulkRequest  (required)
+   * @return ApiResponse<LabelSubmissionBulkResult>
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 202 </td><td> Accepted. The submission passed validation and has been queued. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid: a required field is missing or mistyped, or there are more than 1,000 events.  </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Unprocessable. The payload is well-formed, but some of its events can&#39;t be labelled (e.g. an &#x60;event_id&#x60; that&#39;s too old, or one that appears more than once). Nothing in the submission was queued: &#x60;status&#x60; is &#x60;rejected&#x60;, and &#x60;errors&#x60; describes every event at fault, so they can all be fixed at once.  </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<LabelSubmissionBulkResult> submitBulkFraudLabelsWithHttpInfo(
+      LabelSubmissionBulkRequest labelSubmissionBulkRequest) throws ApiException {
+    Object localVarPostBody = labelSubmissionBulkRequest;
+
+    // verify the required parameter 'labelSubmissionBulkRequest' is set
+    if (labelSubmissionBulkRequest == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'labelSubmissionBulkRequest' when calling submitBulkFraudLabels");
+    }
+
+    // create path and map variables
+    String localVarPath = "/labels/bulk";
+
+    // query params
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    localVarQueryParams.add(new Pair("ii", INTEGRATION_INFO));
+
+    final String localVarAccept = apiClient.selectHeaderAccept("application/json");
+    final String localVarContentType = apiClient.selectHeaderContentType("application/json");
+    String[] localVarAuthNames = new String[] {"bearerAuth"};
+
+    GenericType<LabelSubmissionBulkResult> localVarReturnType =
+        new GenericType<LabelSubmissionBulkResult>() {};
+
+    return apiClient.invokeAPI(
+        "FingerprintApi.submitBulkFraudLabels",
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType,
+        false);
+  }
+
+  /**
+   * Submit Fraud Labels for an event
+   * Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+   * @param labelSubmissionEventRequest  (required)
+   * @return LabelSubmissionEventResult
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. The labels were stored, or the event already had them. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid: a required field is missing or mistyped.  </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Unprocessable. The payload is well-formed, but the event can&#39;t be labelled (e.g. its &#x60;event_id&#x60; is too old or doesn&#39;t exist, a label appears more than once, or the requested labels conflict with the event&#39;s current ones). Nothing was stored: &#x60;status&#x60; is &#x60;rejected&#x60;, and &#x60;errors&#x60; describes why.  </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * <tr><td> 503 </td><td> Service Temporarily Unavailable. Nothing was stored; the request can be retried as is.  </td><td>  -  </td></tr>
+   * </table>
+   */
+  public LabelSubmissionEventResult submitEventFraudLabels(
+      LabelSubmissionEventRequest labelSubmissionEventRequest) throws ApiException {
+    return submitEventFraudLabelsWithHttpInfo(labelSubmissionEventRequest).getData();
+  }
+
+  /**
+   * Submit Fraud Labels for an event
+   * Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+   * @param labelSubmissionEventRequest  (required)
+   * @return ApiResponse<LabelSubmissionEventResult>
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   * <table summary="Response Details" border="1">
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> OK. The labels were stored, or the event already had them. </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Bad request. The request payload is not valid: a required field is missing or mistyped.  </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Forbidden. Access to this API is denied. </td><td>  -  </td></tr>
+   * <tr><td> 413 </td><td> Bad request. The request payload is too large. </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Unprocessable. The payload is well-formed, but the event can&#39;t be labelled (e.g. its &#x60;event_id&#x60; is too old or doesn&#39;t exist, a label appears more than once, or the requested labels conflict with the event&#39;s current ones). Nothing was stored: &#x60;status&#x60; is &#x60;rejected&#x60;, and &#x60;errors&#x60; describes why.  </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Too Many Requests. The request is throttled. </td><td>  -  </td></tr>
+   * <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
+   * <tr><td> 503 </td><td> Service Temporarily Unavailable. Nothing was stored; the request can be retried as is.  </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<LabelSubmissionEventResult> submitEventFraudLabelsWithHttpInfo(
+      LabelSubmissionEventRequest labelSubmissionEventRequest) throws ApiException {
+    Object localVarPostBody = labelSubmissionEventRequest;
+
+    // verify the required parameter 'labelSubmissionEventRequest' is set
+    if (labelSubmissionEventRequest == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'labelSubmissionEventRequest' when calling submitEventFraudLabels");
+    }
+
+    // create path and map variables
+    String localVarPath = "/labels";
+
+    // query params
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    localVarQueryParams.add(new Pair("ii", INTEGRATION_INFO));
+
+    final String localVarAccept = apiClient.selectHeaderAccept("application/json");
+    final String localVarContentType = apiClient.selectHeaderContentType("application/json");
+    String[] localVarAuthNames = new String[] {"bearerAuth"};
+
+    GenericType<LabelSubmissionEventResult> localVarReturnType =
+        new GenericType<LabelSubmissionEventResult>() {};
+
+    return apiClient.invokeAPI(
+        "FingerprintApi.submitEventFraudLabels",
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType,
+        false);
+  }
+
+  /**
    * Update an event
-   * Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request.
+   * Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request.
    * @param eventId The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id). (required) A value that is not a valid identifier is rejected with an {@link ApiException} before a request is sent.
    * @param eventUpdate  (required)
    * @throws ApiException if fails to make API call
@@ -1498,7 +1988,7 @@ public class FingerprintApi {
 
   /**
    * Update an event
-   * Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request.
+   * Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request.
    * @param eventId The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id). (required) A value that is not a valid identifier is rejected with an {@link ApiException} before a request is sent.
    * @param eventUpdate  (required)
    * @return ApiResponse<Void>
