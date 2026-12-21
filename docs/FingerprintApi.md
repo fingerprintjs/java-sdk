@@ -821,6 +821,7 @@ import com.fingerprint.v4.api.FingerprintApi;
 import com.fingerprint.v4.model.*;
 import com.fingerprint.v4.sdk.ApiClient;
 import com.fingerprint.v4.sdk.ApiException;
+import com.fingerprint.v4.sdk.LabelSubmissionRejectedException;
 import com.fingerprint.v4.sdk.Region;
 
 public class FingerprintApiExample {
@@ -841,6 +842,9 @@ public class FingerprintApiExample {
         try {
             LabelSubmissionBulkResult result = api.submitBulkFraudLabels(labelSubmissionBulkRequest);
             System.out.println(result);
+        } catch (LabelSubmissionRejectedException e) {
+            // LabelSubmissionRejectedError holds the error plus details specific to this failure
+            System.err.println("FingerprintApi.submitBulkFraudLabels failed: " + e.getLabelSubmissionRejectedError());
         } catch (ApiException e) {
             System.err.println("Exception when calling FingerprintApi.submitBulkFraudLabels:" + e.getMessage());
         }
@@ -903,6 +907,7 @@ import com.fingerprint.v4.api.FingerprintApi;
 import com.fingerprint.v4.model.*;
 import com.fingerprint.v4.sdk.ApiClient;
 import com.fingerprint.v4.sdk.ApiException;
+import com.fingerprint.v4.sdk.LabelSubmissionRejectedException;
 import com.fingerprint.v4.sdk.Region;
 
 public class FingerprintApiExample {
@@ -923,6 +928,9 @@ public class FingerprintApiExample {
         try {
             LabelSubmissionEventResult result = api.submitEventFraudLabels(labelSubmissionEventRequest);
             System.out.println(result);
+        } catch (LabelSubmissionRejectedException e) {
+            // LabelSubmissionRejectedError holds the error plus details specific to this failure
+            System.err.println("FingerprintApi.submitEventFraudLabels failed: " + e.getLabelSubmissionRejectedError());
         } catch (ApiException e) {
             System.err.println("Exception when calling FingerprintApi.submitEventFraudLabels:" + e.getMessage());
         }

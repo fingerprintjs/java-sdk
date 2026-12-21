@@ -1,0 +1,75 @@
+{{>licenseInfo}}
+
+package {{invokerPackage}};
+
+import {{javaxPackage}}.ws.rs.core.Response;
+import {{modelPackage}}.ErrorResponse;
+import {{modelPackage}}.{{fpErrorModel}};
+
+/**
+ * An {@link ApiException} for an error response whose body is a {@link {{fpErrorModel}}}.
+ *
+ * <p>Thrown by:
+ * <ul>
+{{#fpErrorThrownBy}}
+ *   <li>{@code {{classname}}.{{operationId}}} on HTTP {{code}}</li>
+{{/fpErrorThrownBy}}
+ * </ul>
+ *
+ * <p>{@link #getErrorEntity()} still returns the {@link ErrorResponse} part of the body;
+ * {@link #{{fpErrorGetter}}()} returns the whole {@link {{fpErrorModel}}}.
+ */
+{{>generatedAnnotation}}
+
+public class {{fpErrorException}} extends ApiException {
+    private static final long serialVersionUID = 1L;
+
+    private final transient {{fpErrorModel}} {{fpErrorField}};
+
+    /**
+     * Create the exception for an error response.
+     *
+     * @param response The HTTP response, with its entity already buffered
+     * @param message The exception message
+     * @param responseBody The response body
+     * @param {{fpErrorField}} The response body deserialized as a {@link {{fpErrorModel}}}
+     */
+    public {{fpErrorException}}(Response response, String message, String responseBody, {{fpErrorModel}} {{fpErrorField}}) {
+        super(response, message, responseBody, new ErrorResponse().error({{fpErrorField}}.getError()));
+        this.{{fpErrorField}} = {{fpErrorField}};
+    }
+
+    /**
+     * Create the exception for an error response, for use as an {@link ApiException.Factory}.
+     *
+     * @param response The HTTP response, with its entity already buffered
+     * @param message The exception message
+     * @param responseBody The response body, or {@code null} if there is none
+     * @return The exception, or {@code null} if the body can't be deserialized as a
+     *     {@link {{fpErrorModel}}}
+     */
+    public static {{fpErrorException}} create(Response response, String message, String responseBody) {
+        if (responseBody == null) {
+            return null;
+        }
+        {{fpErrorModel}} {{fpErrorField}};
+        try {
+            {{fpErrorField}} = response.readEntity({{fpErrorModel}}.class);
+        } catch (RuntimeException e) {
+            return null;
+        }
+        if ({{fpErrorField}} == null || {{fpErrorField}}.getError() == null) {
+            return null;
+        }
+        return new {{fpErrorException}}(response, message, responseBody, {{fpErrorField}});
+    }
+
+    /**
+     * Get the deserialized {@link {{fpErrorModel}}}.
+     *
+     * @return The full error model of the response
+     */
+    public {{fpErrorModel}} {{fpErrorGetter}}() {
+        return {{fpErrorField}};
+    }
+}

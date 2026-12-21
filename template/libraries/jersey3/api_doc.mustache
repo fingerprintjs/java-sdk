@@ -31,6 +31,9 @@ import com.fingerprint.v4.api.FingerprintApi;
 import com.fingerprint.v4.model.*;
 import com.fingerprint.v4.sdk.ApiClient;
 import com.fingerprint.v4.sdk.ApiException;
+{{#vendorExtensions.x-fp-error-exception-types}}
+import com.fingerprint.v4.sdk.{{exception}};
+{{/vendorExtensions.x-fp-error-exception-types}}
 import com.fingerprint.v4.sdk.Region;
 
 public class FingerprintApiExample {
@@ -56,6 +59,11 @@ public class FingerprintApiExample {
             {{#returnType}}
             System.out.println(result);
             {{/returnType}}
+{{#vendorExtensions.x-fp-error-exception-types}}
+        } catch ({{exception}} e) {
+            // {{model}} holds the error plus details specific to this failure
+            System.err.println("{{classname}}.{{{operationId}}} failed: " + e.{{getter}}());
+{{/vendorExtensions.x-fp-error-exception-types}}
         } catch (ApiException e) {
             System.err.println("Exception when calling {{classname}}.{{{operationId}}}:" + e.getMessage());
         }

@@ -60,7 +60,7 @@ sourceSets {
 }
 
 openApiGenerate {
-    generatorName.set("java")
+    generatorName.set("fingerprint-java")
     inputSpec.set("$rootDir/res/fingerprint-server-api.yaml")
     outputDir.set(layout.buildDirectory.dir("generated").get().asFile.path)
     groupId.set("com.github.fingerprintjs")
