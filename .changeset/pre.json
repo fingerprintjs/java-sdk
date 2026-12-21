@@ -1,0 +1,8 @@
+{
+  "mode": "pre",
+  "tag": "v8.11.0-rc.0",
+  "initialVersions": {
+    "java-sdk": "8.10.0"
+  },
+  "changesets": []
+}
