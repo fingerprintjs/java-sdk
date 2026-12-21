@@ -331,7 +331,12 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *FingerprintApi* | [**deleteVisitorData**](docs/FingerprintApi.md#deleteVisitorData) | **DELETE** /visitors/{visitor_id} | Delete a visitor ID
 *FingerprintApi* | [**getEvent**](docs/FingerprintApi.md#getEvent) | **GET** /events/{event_id} | Get an event by event ID
+*FingerprintApi* | [**getLabelSubmission**](docs/FingerprintApi.md#getLabelSubmission) | **GET** /label-submissions/{source_id} | Get a label submission
+*FingerprintApi* | [**listLabelSubmissions**](docs/FingerprintApi.md#listLabelSubmissions) | **GET** /label-submissions | List label submissions
 *FingerprintApi* | [**searchEvents**](docs/FingerprintApi.md#searchEvents) | **GET** /events | Search events
+*FingerprintApi* | [**startFraudLabelsUpload**](docs/FingerprintApi.md#startFraudLabelsUpload) | **POST** /labels/upload | Start a Fraud Labels upload
+*FingerprintApi* | [**submitBulkFraudLabels**](docs/FingerprintApi.md#submitBulkFraudLabels) | **POST** /labels/bulk | Submit a batch of Fraud Labels
+*FingerprintApi* | [**submitEventFraudLabels**](docs/FingerprintApi.md#submitEventFraudLabels) | **POST** /labels | Submit Fraud Labels for an event
 *FingerprintApi* | [**updateEvent**](docs/FingerprintApi.md#updateEvent) | **PATCH** /events/{event_id} | Update an event
 
 
@@ -368,6 +373,21 @@ Class | Method | HTTP request | Description
  - [IncrementalIdentificationStatus](docs/IncrementalIdentificationStatus.md)
  - [Integration](docs/Integration.md)
  - [IntegrationSubintegration](docs/IntegrationSubintegration.md)
+ - [LabelSubmission](docs/LabelSubmission.md)
+ - [LabelSubmissionBulkEvent](docs/LabelSubmissionBulkEvent.md)
+ - [LabelSubmissionBulkOutcome](docs/LabelSubmissionBulkOutcome.md)
+ - [LabelSubmissionBulkRequest](docs/LabelSubmissionBulkRequest.md)
+ - [LabelSubmissionBulkResult](docs/LabelSubmissionBulkResult.md)
+ - [LabelSubmissionError](docs/LabelSubmissionError.md)
+ - [LabelSubmissionEventOutcome](docs/LabelSubmissionEventOutcome.md)
+ - [LabelSubmissionEventRequest](docs/LabelSubmissionEventRequest.md)
+ - [LabelSubmissionEventResult](docs/LabelSubmissionEventResult.md)
+ - [LabelSubmissionLabel](docs/LabelSubmissionLabel.md)
+ - [LabelSubmissionRejectedError](docs/LabelSubmissionRejectedError.md)
+ - [LabelSubmissionSearch](docs/LabelSubmissionSearch.md)
+ - [LabelSubmissionStatus](docs/LabelSubmissionStatus.md)
+ - [LabelSubmissionUploadDestination](docs/LabelSubmissionUploadDestination.md)
+ - [LabelSubmissionUploadRequest](docs/LabelSubmissionUploadRequest.md)
  - [LabelsInner](docs/LabelsInner.md)
  - [PluginsInner](docs/PluginsInner.md)
  - [PluginsInnerMimeTypesInner](docs/PluginsInnerMimeTypesInner.md)
@@ -395,6 +415,7 @@ Class | Method | HTTP request | Description
  - [VelocityData](docs/VelocityData.md)
  - [VpnConfidence](docs/VpnConfidence.md)
  - [VpnMethods](docs/VpnMethods.md)
+ - [VpnOriginCountryConfidence](docs/VpnOriginCountryConfidence.md)
  - [WebGlBasics](docs/WebGlBasics.md)
  - [WebGlExtensions](docs/WebGlExtensions.md)
 
