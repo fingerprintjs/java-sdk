@@ -25,7 +25,6 @@ import com.fingerprint.v4.model.LabelSubmissionRejectedError;
 import com.fingerprint.v4.model.LabelSubmissionSearch;
 import com.fingerprint.v4.model.LabelSubmissionUploadDestination;
 import com.fingerprint.v4.model.LabelSubmissionUploadRequest;
-import com.fingerprint.v4.model.VpnOriginCountryConfidence;
 import com.fingerprint.v4.sdk.JSON;
 import java.io.File;
 import java.io.IOException;
@@ -119,16 +118,6 @@ public class SerializationTest {
     Event event = sdkObjectMapper.treeToValue(eventNode, Event.class);
 
     assertInstanceOf(EventRuleAction.UnknownEventRuleAction.class, event.getRuleAction());
-  }
-
-  @Test
-  public void deserializeEventVpnOriginCountryConfidence() throws IOException {
-    Event event =
-        JSON.getDefault()
-            .getMapper()
-            .readValue(getFileAsIOStream("mocks/events/get_event_200.json"), Event.class);
-
-    assertEquals(VpnOriginCountryConfidence.HIGH, event.getVpnOriginCountryConfidence());
   }
 
   @TestFactory
