@@ -223,8 +223,7 @@ public class FunctionalTests {
       final LabelSubmissionBulkResult result =
           api.submitBulkFraudLabels(
               new LabelSubmissionBulkRequest()
-                  .events(
-                      List.of(new LabelSubmissionBulkEvent().eventId(eventId).labels(labels))));
+                  .events(List.of(new LabelSubmissionBulkEvent().eventId(eventId).labels(labels))));
       System.out.println(result);
       if (isBlank(result.getSourceId())
           || result.getStatus() != LabelSubmissionBulkOutcome.QUEUED) {
