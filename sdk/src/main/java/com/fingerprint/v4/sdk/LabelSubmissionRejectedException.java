@@ -32,7 +32,7 @@ import jakarta.ws.rs.core.Response;
     value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionRejectedException extends ApiException {
-  private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = -7923790397511824400L;
 
   private final transient LabelSubmissionRejectedError labelSubmissionRejectedError;
 

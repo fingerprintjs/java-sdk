@@ -3,6 +3,10 @@ package com.fingerprint.codegen;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -121,6 +125,7 @@ public class FingerprintJavaClientCodegen extends JavaClientCodegen {
       bundle.put("fpErrorField", model.field);
       bundle.put("fpErrorGetter", model.getter);
       bundle.put("fpErrorThrownBy", model.thrownBy);
+      bundle.put("fpErrorSerialVersionUID", serialVersionUID(model));
       File target = new File(invokerFolder, model.exception + ".java");
       try {
         templateManager.write(bundle, ERROR_EXCEPTION_TEMPLATE, target);
@@ -129,6 +134,34 @@ public class FingerprintJavaClientCodegen extends JavaClientCodegen {
       }
     }
     return result;
+  }
+
+  /**
+   * A stable serialVersionUID: the first 8 bytes of a SHA-256 digest of the exception's fully
+   * qualified name and its model field. Regenerating gives the same value; it changes only if the
+   * class's shape does.
+   */
+  private String serialVersionUID(ErrorModel model) {
+    String shape =
+        invokerPackage
+            + "."
+            + model.exception
+            + " extends "
+            + invokerPackage
+            + ".ApiException { "
+            + modelPackage
+            + "."
+            + model.model
+            + " "
+            + model.field
+            + "; }";
+    try {
+      byte[] digest =
+          MessageDigest.getInstance("SHA-256").digest(shape.getBytes(StandardCharsets.UTF_8));
+      return Long.toString(ByteBuffer.wrap(digest).getLong());
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException("SHA-256 is not available", e);
+    }
   }
 
   private static Map<String, Object> throwSite(String classname, String operationId, String code) {
