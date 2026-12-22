@@ -41,7 +41,7 @@ import java.util.Map;
     value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class FingerprintApi {
-  public static final String INTEGRATION_INFO = "fingerprint-pro-server-java-sdk/8.11.0-rc.0";
+  public static final String INTEGRATION_INFO = "fingerprint-pro-server-java-sdk/8.11.0";
   private ApiClient apiClient;
 
   /**

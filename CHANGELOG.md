@@ -1,5 +1,21 @@
 # Fingerprint Pro Server Java SDK
 
+## 8.11.0
+
+### Minor Changes
+
+- Add `FingerprintApi.create(apiKey[, region])` and `Configuration.createApiClient(apiKey[, region])`, which build a new `ApiClient` instead of using the shared default one. The `FingerprintApi()`, `FingerprintApi(apiKey)` and `FingerprintApi(apiKey, region)` constructors, `Configuration.getDefaultApiClient(...)` and `Configuration.setDefaultApiClient` are deprecated because they share one client across the whole process. Their behavior is unchanged. ([30415f7](https://github.com/fingerprintjs/java-sdk/commit/30415f7f96a02b4500cd6bdc43c9f5a57d5b2efe))
+- **events**: Add `ruleset_updated_at` to `EventRuleAction` ([d607fb6](https://github.com/fingerprintjs/java-sdk/commit/d607fb639340a1ce555d031d2c810f84d3cbbb3e))
+- **labels**: Add `POST /labels/bulk` and `POST /labels/upload` for async Fraud Label submissions, and `GET /label-submissions` / `GET /label-submissions/{source_id}` for tracking submission status ([d607fb6](https://github.com/fingerprintjs/java-sdk/commit/d607fb639340a1ce555d031d2c810f84d3cbbb3e))
+- **labels**: Add `POST /labels` endpoint (`submitEventFraudLabels`) for submitting confirmed fraud outcomes on events ([d607fb6](https://github.com/fingerprintjs/java-sdk/commit/d607fb639340a1ce555d031d2c810f84d3cbbb3e))
+- **events**: Add `category`, `version`, and `threshold` fields to `Labels` smart signal items ([d607fb6](https://github.com/fingerprintjs/java-sdk/commit/d607fb639340a1ce555d031d2c810f84d3cbbb3e))
+- **events**: Add `vpn_origin_country_confidence` to `Event` (browser events only) ([d607fb6](https://github.com/fingerprintjs/java-sdk/commit/d607fb639340a1ce555d031d2c810f84d3cbbb3e))
+
+### Patch Changes
+
+- **sealed**: Unseal errors no longer include decryption key. `UnsealException` identifies the failed key by its index in `decryptionKeyIndex` and `decryptionKeyDescription`, and `DecryptionKey.toString()` shows only the algorithm. The `UnsealException(String, Throwable, DecryptionKey)` constructor is deprecated. ([6175a7c](https://github.com/fingerprintjs/java-sdk/commit/6175a7c946337a2bade87e3822bca79347fa17be))
+- **webhook**: `WebhookValidation.isSignatureValid` computes the body HMAC at most once per call, skips malformed signature entries, and compares signatures in constant time. An empty or `null` secret now throws `IllegalArgumentException` before any signature is checked. ([4b30385](https://github.com/fingerprintjs/java-sdk/commit/4b303856a1b953e441e069cff599320fa4ec3cf0))
+
 ## 8.11.0-rc.0
 
 ### Minor Changes
