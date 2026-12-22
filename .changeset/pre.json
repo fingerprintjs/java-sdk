@@ -4,5 +4,14 @@
   "initialVersions": {
     "java-sdk": "8.10.0"
   },
-  "changesets": []
+  "changesets": [
+    "api-client-per-instance",
+    "event-rule-action-ruleset-updated-at",
+    "label-submissions-async",
+    "labels-endpoint",
+    "labels-smart-signal-fields",
+    "redact-unseal-key",
+    "vpn-origin-country-confidence",
+    "webhook-signature-single-digest"
+  ]
 }
