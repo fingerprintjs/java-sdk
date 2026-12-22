@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -118,6 +119,18 @@ public class SerializationTest {
     Event event = sdkObjectMapper.treeToValue(eventNode, Event.class);
 
     assertInstanceOf(EventRuleAction.UnknownEventRuleAction.class, event.getRuleAction());
+  }
+
+  @Test
+  public void deserializeWebhookEvent() throws IOException {
+    ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    mapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
+
+    Event event =
+        mapper.readValue(getFileAsIOStream("mocks/webhook/webhook_event.json"), Event.class);
+
+    assertEquals("Ibk1527CUFmcnjLwIs4A9", event.getIdentification().getVisitorId());
+    assertEquals("1708102555327.NLOjmg", event.getEventId());
   }
 
   @TestFactory
