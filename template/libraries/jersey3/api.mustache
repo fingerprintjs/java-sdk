@@ -6,6 +6,9 @@ import {{invokerPackage}}.ApiResponse;
 import {{invokerPackage}}.Configuration;
 import {{invokerPackage}}.Pair;
 import {{invokerPackage}}.Region;
+{{#fpErrorExceptionImports}}
+import {{invokerPackage}}.{{.}};
+{{/fpErrorExceptionImports}}
 
 import jakarta.ws.rs.core.GenericType;
 
@@ -174,6 +177,9 @@ public class {{classname}} {
    * @return {{.}}
    {{/returnType}}
    * @throws ApiException if fails to make API call
+   {{#vendorExtensions.x-fp-error-exceptions}}
+   * @throws {{exception}} if the API responds with HTTP {{code}} and a {@link {{model}}} body
+   {{/vendorExtensions.x-fp-error-exceptions}}
    {{#responses.0}}
    * @http.response.details
      <table summary="Response Details" border="1">
@@ -215,6 +221,9 @@ public class {{classname}} {
    * @return {{.}}
    {{/returnType}}
    * @throws ApiException if fails to make API call
+   {{#vendorExtensions.x-fp-error-exceptions}}
+   * @throws {{exception}} if the API responds with HTTP {{code}} and a {@link {{model}}} body
+   {{/vendorExtensions.x-fp-error-exceptions}}
    {{#responses.0}}
    * @http.response.details
      <table summary="Response Details" border="1">
@@ -239,6 +248,11 @@ public class {{classname}} {
     {{#returnType}}return {{/returnType}}{{operationId}}WithHttpInfo({{#allParams}}{{#required}}{{paramName}}{{^-last}}, {{/-last}}{{/required}}{{/allParams}}{{#hasOptionalParams}}{{operationId}}OptionalParams{{/hasOptionalParams}}){{#returnType}}.getData(){{/returnType}};
   }
 
+  {{#vendorExtensions.x-fp-error-factories}}
+  private static final {{javaUtilPrefix}}Map<Integer, ApiException.Factory> {{vendorExtensions.x-fp-error-factories}} =
+      {{javaUtilPrefix}}Map.of({{#vendorExtensions.x-fp-error-exceptions}}{{code}}, {{exception}}::create{{^-last}}, {{/-last}}{{/vendorExtensions.x-fp-error-exceptions}});
+
+  {{/vendorExtensions.x-fp-error-factories}}
   /**
    * {{summary}}
    * {{{notes}}}
@@ -252,6 +266,9 @@ public class {{classname}} {
    {{/hasOptionalParams}}
    * @return ApiResponse<{{returnType}}{{^returnType}}Void{{/returnType}}>
    * @throws ApiException if fails to make API call
+   {{#vendorExtensions.x-fp-error-exceptions}}
+   * @throws {{exception}} if the API responds with HTTP {{code}} and a {@link {{model}}} body
+   {{/vendorExtensions.x-fp-error-exceptions}}
    {{#responses.0}}
    * @http.response.details
      <table summary="Response Details" border="1">
@@ -337,7 +354,7 @@ public class {{classname}} {
     {{/returnType}}
     return apiClient.invokeAPI("{{classname}}.{{operationId}}", localVarPath, "{{httpMethod}}", localVarQueryParams, localVarPostBody,
                                localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAccept, localVarContentType,
-                               localVarAuthNames, {{#returnType}}localVarReturnType{{/returnType}}{{^returnType}}null{{/returnType}}, {{#bodyParam}}{{#isNullable}}true{{/isNullable}}{{^isNullable}}false{{/isNullable}}{{/bodyParam}}{{^bodyParam}}false{{/bodyParam}});
+                               localVarAuthNames, {{#returnType}}localVarReturnType{{/returnType}}{{^returnType}}null{{/returnType}}, {{#bodyParam}}{{#isNullable}}true{{/isNullable}}{{^isNullable}}false{{/isNullable}}{{/bodyParam}}{{^bodyParam}}false{{/bodyParam}}{{#vendorExtensions.x-fp-error-factories}}, {{.}}{{/vendorExtensions.x-fp-error-factories}});
   }
   {{/operation}}
 }

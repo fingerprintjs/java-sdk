@@ -25,7 +25,7 @@ import java.util.Objects;
   TamperingDetails.JSON_PROPERTY_ANTI_DETECT_BROWSER
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class TamperingDetails {
   public static final String JSON_PROPERTY_ANOMALY_SCORE = "anomaly_score";

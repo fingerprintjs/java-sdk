@@ -18,7 +18,7 @@ import java.util.HashSet;
  * Representing a Server Variable for server URL template substitution.
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class ServerVariable {
   public String description;

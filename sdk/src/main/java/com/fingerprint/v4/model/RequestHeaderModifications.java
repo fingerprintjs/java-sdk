@@ -28,7 +28,7 @@ import java.util.Objects;
   RequestHeaderModifications.JSON_PROPERTY_APPEND
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class RequestHeaderModifications {
   public static final String JSON_PROPERTY_REMOVE = "remove";

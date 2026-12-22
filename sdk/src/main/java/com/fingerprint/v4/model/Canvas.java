@@ -26,7 +26,7 @@ import java.util.Objects;
   Canvas.JSON_PROPERTY_TEXT
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class Canvas {
   public static final String JSON_PROPERTY_WINDING = "winding";

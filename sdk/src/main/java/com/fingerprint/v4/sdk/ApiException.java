@@ -13,6 +13,9 @@
 package com.fingerprint.v4.sdk;
 
 import com.fingerprint.v4.model.ErrorResponse;
+import jakarta.ws.rs.core.Response;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +23,7 @@ import java.util.Map;
  * API Exception
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class ApiException extends Exception {
   private static final long serialVersionUID = 5994704121876855946L;
@@ -86,6 +89,59 @@ public class ApiException extends Exception {
       ErrorResponse errorEntity) {
     this(code, message, responseHeaders, responseBody);
     this.errorEntity = errorEntity;
+  }
+
+  /**
+   * Create an exception from an error response. For subclasses that carry an extended error
+   * model.
+   *
+   * @param response The HTTP response, with its entity already buffered
+   * @param message The exception message
+   * @param responseBody The response body
+   * @param errorEntity The response body deserialized as an {@link ErrorResponse}
+   */
+  protected ApiException(
+      Response response, String message, String responseBody, ErrorResponse errorEntity) {
+    this(response.getStatus(), message, buildResponseHeaders(response), responseBody, errorEntity);
+  }
+
+  /**
+   * Creates the exception to throw for an error response, or returns {@code null} when the
+   * response doesn't match the factory's error model and a plain {@link ApiException} should be
+   * thrown instead.
+   *
+   * <p>Used by generated API classes. This interface is not part of the public API and may change
+   * without notice.
+   */
+  @FunctionalInterface
+  public interface Factory {
+    /**
+     * Create the exception for an error response.
+     *
+     * @param response The HTTP response, with its entity already buffered
+     * @param message The exception message
+     * @param responseBody The response body, or {@code null} if there is none
+     * @return The exception to throw, or {@code null} to throw a plain {@link ApiException}
+     */
+    ApiException create(Response response, String message, String responseBody);
+  }
+
+  /**
+   * Convert the headers of a response into a map of header names to string values.
+   *
+   * @param response The HTTP response
+   * @return The response headers
+   */
+  static Map<String, List<String>> buildResponseHeaders(Response response) {
+    Map<String, List<String>> responseHeaders = new HashMap<>();
+    for (Map.Entry<String, List<Object>> entry : response.getHeaders().entrySet()) {
+      List<String> headers = new ArrayList<>();
+      for (Object o : entry.getValue()) {
+        headers.add(String.valueOf(o));
+      }
+      responseHeaders.put(entry.getKey(), headers);
+    }
+    return responseHeaders;
   }
 
   /**

@@ -22,7 +22,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({LabelSubmissionUploadRequest.JSON_PROPERTY_FILE_NAME})
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionUploadRequest {
   public static final String JSON_PROPERTY_FILE_NAME = "file_name";

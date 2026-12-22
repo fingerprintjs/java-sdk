@@ -26,7 +26,7 @@ import java.util.Objects;
   DeviceDetails.JSON_PROPERTY_OS_VERSION
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class DeviceDetails {
   public static final String JSON_PROPERTY_DEVICE_MANUFACTURER = "device_manufacturer";

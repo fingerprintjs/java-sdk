@@ -36,7 +36,7 @@ import java.util.Objects;
   Geolocation.JSON_PROPERTY_SUBDIVISIONS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class Geolocation {
   public static final String JSON_PROPERTY_ACCURACY_RADIUS = "accuracy_radius";

@@ -28,7 +28,7 @@ import java.util.Objects;
 })
 @JsonTypeName("Plugins_inner_mimeTypes_inner")
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class PluginsInnerMimeTypesInner {
   public static final String JSON_PROPERTY_TYPE = "type";

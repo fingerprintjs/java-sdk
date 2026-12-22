@@ -33,7 +33,7 @@ import java.util.Objects;
   EventRuleActionBlock.JSON_PROPERTY_BODY
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class EventRuleActionBlock implements EventRuleAction {
   public static final String JSON_PROPERTY_RULESET_ID = "ruleset_id";

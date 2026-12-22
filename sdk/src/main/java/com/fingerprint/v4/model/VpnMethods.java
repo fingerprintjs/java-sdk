@@ -29,7 +29,7 @@ import java.util.Objects;
   VpnMethods.JSON_PROPERTY_ML_PREDICTION
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class VpnMethods {
   public static final String JSON_PROPERTY_TIMEZONE_MISMATCH = "timezone_mismatch";
