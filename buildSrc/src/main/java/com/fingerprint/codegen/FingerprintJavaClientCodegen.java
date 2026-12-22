@@ -21,12 +21,16 @@ import org.openapitools.codegen.templating.GeneratorTemplateContentLocator;
 import org.openapitools.codegen.templating.TemplateManagerOptions;
 
 /**
- * The Java client generator with typed exceptions for error responses.
+ * The customized Java client generator for the Fingerprint java-sdk.
  *
- * <p>Every 4xx/5xx response whose schema is not {@code ErrorResponse} gets an exception class in
+ * <p>The customizations include:
+ * 
+ * <ul>
+ * <li>Every 4xx/5xx response whose schema is not {@code ErrorResponse} gets an exception class in
  * the invoker package, named after the model with a trailing {@code Error} replaced by {@code
  * Exception}. Operations that declare such responses pass a status-code map of exception
- * factories to {@code ApiClient.invokeAPI}.
+ * factories to {@code ApiClient.invokeAPI}.</li>
+ * </ul>
  */
 public class FingerprintJavaClientCodegen extends JavaClientCodegen {
   static final String ERROR_RESPONSE = "ErrorResponse";
