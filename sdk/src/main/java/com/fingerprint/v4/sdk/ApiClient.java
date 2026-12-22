@@ -73,7 +73,7 @@ import org.glassfish.jersey.media.multipart.MultiPartFeature;
  * <p>ApiClient class.</p>
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class ApiClient extends JavaTimeFormatter {
   protected static final Pattern JSON_MIME_PATTERN =

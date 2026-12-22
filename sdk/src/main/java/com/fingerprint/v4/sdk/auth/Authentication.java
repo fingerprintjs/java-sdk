@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public interface Authentication {
   /**

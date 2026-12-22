@@ -23,7 +23,7 @@ import java.util.Map;
  * API Exception
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class ApiException extends Exception {
   private static final long serialVersionUID = 5994704121876855946L;

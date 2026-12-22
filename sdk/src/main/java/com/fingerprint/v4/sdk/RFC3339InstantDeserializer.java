@@ -28,7 +28,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class RFC3339InstantDeserializer<T extends Temporal> extends InstantDeserializer<T> {
   private static final long serialVersionUID = 1L;

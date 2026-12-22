@@ -1,6 +1,5 @@
 package com.fingerprint.codegen;
 
-import io.swagger.v3.oas.models.OpenAPI;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -39,14 +38,6 @@ public class FingerprintJavaClientCodegen extends JavaClientCodegen {
   @Override
   public String getName() {
     return "fingerprint-java";
-  }
-
-  @Override
-  public void processOpenAPI(OpenAPI openAPI) {
-    super.processOpenAPI(openAPI);
-    // DefaultGenerator sets generatorClass to this class's name after processOpts() and
-    // preprocessOpenAPI(); keep @Generated(value = ...) identical to the stock generator.
-    additionalProperties.put("generatorClass", JavaClientCodegen.class.getName());
   }
 
   @Override

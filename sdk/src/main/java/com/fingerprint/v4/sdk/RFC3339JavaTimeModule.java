@@ -18,7 +18,7 @@ import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class RFC3339JavaTimeModule extends SimpleModule {
   private static final long serialVersionUID = 1L;

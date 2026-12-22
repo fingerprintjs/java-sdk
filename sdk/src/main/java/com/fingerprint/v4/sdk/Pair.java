@@ -13,7 +13,7 @@
 package com.fingerprint.v4.sdk;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class Pair {
   private final String name;

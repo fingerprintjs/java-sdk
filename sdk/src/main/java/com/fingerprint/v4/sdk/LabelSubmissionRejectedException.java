@@ -29,7 +29,7 @@ import jakarta.ws.rs.core.Response;
  * {@link #getLabelSubmissionRejectedError()} returns the whole {@link LabelSubmissionRejectedError}.
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionRejectedException extends ApiException {
   private static final long serialVersionUID = 1L;

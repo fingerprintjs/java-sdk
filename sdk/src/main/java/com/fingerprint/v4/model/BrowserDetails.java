@@ -29,7 +29,7 @@ import java.util.Objects;
   BrowserDetails.JSON_PROPERTY_DEVICE
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class BrowserDetails {
   public static final String JSON_PROPERTY_BROWSER_NAME = "browser_name";

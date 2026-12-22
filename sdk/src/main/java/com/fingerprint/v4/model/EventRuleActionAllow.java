@@ -29,7 +29,7 @@ import java.util.Objects;
   EventRuleActionAllow.JSON_PROPERTY_REQUEST_HEADER_MODIFICATIONS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class EventRuleActionAllow implements EventRuleAction {
   public static final String JSON_PROPERTY_RULESET_ID = "ruleset_id";
