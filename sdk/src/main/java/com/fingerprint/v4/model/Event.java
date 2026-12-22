@@ -86,6 +86,7 @@ import java.util.Objects;
   Event.JSON_PROPERTY_VPN_ML_SCORE,
   Event.JSON_PROPERTY_VPN_ORIGIN_TIMEZONE,
   Event.JSON_PROPERTY_VPN_ORIGIN_COUNTRY,
+  Event.JSON_PROPERTY_VPN_ORIGIN_COUNTRY_CONFIDENCE,
   Event.JSON_PROPERTY_VPN_METHODS,
   Event.JSON_PROPERTY_HIGH_ACTIVITY_DEVICE,
   Event.JSON_PROPERTY_RARE_DEVICE,
@@ -284,6 +285,10 @@ public class Event {
 
   public static final String JSON_PROPERTY_VPN_ORIGIN_COUNTRY = "vpn_origin_country";
   @jakarta.annotation.Nullable private String vpnOriginCountry;
+
+  public static final String JSON_PROPERTY_VPN_ORIGIN_COUNTRY_CONFIDENCE =
+      "vpn_origin_country_confidence";
+  @jakarta.annotation.Nullable private VpnOriginCountryConfidence vpnOriginCountryConfidence;
 
   public static final String JSON_PROPERTY_VPN_METHODS = "vpn_methods";
   @jakarta.annotation.Nullable private VpnMethods vpnMethods;
@@ -1658,7 +1663,7 @@ public class Event {
   }
 
   /**
-   * Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JS agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.
+   * Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JavaScript agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.
    * @return vpnOriginCountry
    */
   @jakarta.annotation.Nullable
@@ -1672,6 +1677,30 @@ public class Event {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setVpnOriginCountry(@jakarta.annotation.Nullable String vpnOriginCountry) {
     this.vpnOriginCountry = vpnOriginCountry;
+  }
+
+  public Event vpnOriginCountryConfidence(
+      @jakarta.annotation.Nullable VpnOriginCountryConfidence vpnOriginCountryConfidence) {
+    this.vpnOriginCountryConfidence = vpnOriginCountryConfidence;
+    return this;
+  }
+
+  /**
+   * Get vpnOriginCountryConfidence
+   * @return vpnOriginCountryConfidence
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_VPN_ORIGIN_COUNTRY_CONFIDENCE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public VpnOriginCountryConfidence getVpnOriginCountryConfidence() {
+    return vpnOriginCountryConfidence;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_VPN_ORIGIN_COUNTRY_CONFIDENCE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVpnOriginCountryConfidence(
+      @jakarta.annotation.Nullable VpnOriginCountryConfidence vpnOriginCountryConfidence) {
+    this.vpnOriginCountryConfidence = vpnOriginCountryConfidence;
   }
 
   public Event vpnMethods(@jakarta.annotation.Nullable VpnMethods vpnMethods) {
@@ -1802,7 +1831,7 @@ public class Event {
   }
 
   /**
-   * Each label returns a prediction (true or false) for a specific use case (label field) based on a machine learning score. The machine learning score is determined by a model trained on customer data for that use case. This field is in the beta phase and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/).
+   * Fraud Score predictions for this event, one item per label with an active Fraud Score model in your workspace. Each item returns a prediction (true or false) for a specific label, based on a machine learning score from a model trained on the fraud labels you submitted. Use predictions as one input to your fraud decisions, alongside your own investigation, rather than as the only basis for decisions that significantly affect your users. Available only to workspaces with Fraud Score enabled.
    * @return labels
    */
   @jakarta.annotation.Nullable
@@ -1892,6 +1921,7 @@ public class Event {
         && Objects.equals(this.vpnMlScore, event.vpnMlScore)
         && Objects.equals(this.vpnOriginTimezone, event.vpnOriginTimezone)
         && Objects.equals(this.vpnOriginCountry, event.vpnOriginCountry)
+        && Objects.equals(this.vpnOriginCountryConfidence, event.vpnOriginCountryConfidence)
         && Objects.equals(this.vpnMethods, event.vpnMethods)
         && Objects.equals(this.highActivityDevice, event.highActivityDevice)
         && Objects.equals(this.rareDevice, event.rareDevice)
@@ -1964,6 +1994,7 @@ public class Event {
         vpnMlScore,
         vpnOriginTimezone,
         vpnOriginCountry,
+        vpnOriginCountryConfidence,
         vpnMethods,
         highActivityDevice,
         rareDevice,
@@ -2049,6 +2080,9 @@ public class Event {
     sb.append("    vpnMlScore: ").append(toIndentedString(vpnMlScore)).append("\n");
     sb.append("    vpnOriginTimezone: ").append(toIndentedString(vpnOriginTimezone)).append("\n");
     sb.append("    vpnOriginCountry: ").append(toIndentedString(vpnOriginCountry)).append("\n");
+    sb.append("    vpnOriginCountryConfidence: ")
+        .append(toIndentedString(vpnOriginCountryConfidence))
+        .append("\n");
     sb.append("    vpnMethods: ").append(toIndentedString(vpnMethods)).append("\n");
     sb.append("    highActivityDevice: ").append(toIndentedString(highActivityDevice)).append("\n");
     sb.append("    rareDevice: ").append(toIndentedString(rareDevice)).append("\n");

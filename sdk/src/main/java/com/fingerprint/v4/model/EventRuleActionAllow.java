@@ -22,6 +22,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   EventRuleActionAllow.JSON_PROPERTY_RULESET_ID,
+  EventRuleActionAllow.JSON_PROPERTY_RULESET_UPDATED_AT,
   EventRuleActionAllow.JSON_PROPERTY_RULE_ID,
   EventRuleActionAllow.JSON_PROPERTY_RULE_EXPRESSION,
   EventRuleActionAllow.JSON_PROPERTY_TYPE,
@@ -33,6 +34,9 @@ import java.util.Objects;
 public class EventRuleActionAllow implements EventRuleAction {
   public static final String JSON_PROPERTY_RULESET_ID = "ruleset_id";
   @jakarta.annotation.Nonnull private String rulesetId;
+
+  public static final String JSON_PROPERTY_RULESET_UPDATED_AT = "ruleset_updated_at";
+  @jakarta.annotation.Nullable private String rulesetUpdatedAt;
 
   public static final String JSON_PROPERTY_RULE_ID = "rule_id";
   @jakarta.annotation.Nullable private String ruleId;
@@ -69,6 +73,29 @@ public class EventRuleActionAllow implements EventRuleAction {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setRulesetId(@jakarta.annotation.Nonnull String rulesetId) {
     this.rulesetId = rulesetId;
+  }
+
+  public EventRuleActionAllow rulesetUpdatedAt(
+      @jakarta.annotation.Nullable String rulesetUpdatedAt) {
+    this.rulesetUpdatedAt = rulesetUpdatedAt;
+    return this;
+  }
+
+  /**
+   * When the ruleset was last updated in the Dashboard, as an RFC 3339 timestamp in UTC with millisecond precision. Ruleset updates take effect asynchronously, so a recently updated ruleset may still use its previous configuration for a short time.
+   * @return rulesetUpdatedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_RULESET_UPDATED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRulesetUpdatedAt() {
+    return rulesetUpdatedAt;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_RULESET_UPDATED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRulesetUpdatedAt(@jakarta.annotation.Nullable String rulesetUpdatedAt) {
+    this.rulesetUpdatedAt = rulesetUpdatedAt;
   }
 
   public EventRuleActionAllow ruleId(@jakarta.annotation.Nullable String ruleId) {
@@ -174,6 +201,7 @@ public class EventRuleActionAllow implements EventRuleAction {
     }
     EventRuleActionAllow eventRuleActionAllow = (EventRuleActionAllow) o;
     return Objects.equals(this.rulesetId, eventRuleActionAllow.rulesetId)
+        && Objects.equals(this.rulesetUpdatedAt, eventRuleActionAllow.rulesetUpdatedAt)
         && Objects.equals(this.ruleId, eventRuleActionAllow.ruleId)
         && Objects.equals(this.ruleExpression, eventRuleActionAllow.ruleExpression)
         && Objects.equals(this.type, eventRuleActionAllow.type)
@@ -183,7 +211,8 @@ public class EventRuleActionAllow implements EventRuleAction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(rulesetId, ruleId, ruleExpression, type, requestHeaderModifications);
+    return Objects.hash(
+        rulesetId, rulesetUpdatedAt, ruleId, ruleExpression, type, requestHeaderModifications);
   }
 
   @Override
@@ -191,6 +220,7 @@ public class EventRuleActionAllow implements EventRuleAction {
     StringBuilder sb = new StringBuilder();
     sb.append("class EventRuleActionAllow {\n");
     sb.append("    rulesetId: ").append(toIndentedString(rulesetId)).append("\n");
+    sb.append("    rulesetUpdatedAt: ").append(toIndentedString(rulesetUpdatedAt)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
     sb.append("    ruleExpression: ").append(toIndentedString(ruleExpression)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");

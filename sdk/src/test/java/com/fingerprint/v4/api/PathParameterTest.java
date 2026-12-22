@@ -70,6 +70,12 @@ public class PathParameterTest {
             readResource("mocks/events/get_event_200.json"),
             (api, id) -> api.getEvent(id)),
         new Endpoint(
+            "getLabelSubmission",
+            "sourceId",
+            "/label-submissions/",
+            readResource("mocks/labels/label_submission_200.json"),
+            (api, id) -> api.getLabelSubmission(id)),
+        new Endpoint(
             "updateEvent",
             "eventId",
             "/events/",
