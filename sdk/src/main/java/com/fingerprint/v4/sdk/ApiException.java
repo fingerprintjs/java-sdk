@@ -109,6 +109,9 @@ public class ApiException extends Exception {
    * Creates the exception to throw for an error response, or returns {@code null} when the
    * response doesn't match the factory's error model and a plain {@link ApiException} should be
    * thrown instead.
+   *
+   * <p>Used by generated API classes. This interface is not part of the public API and may change
+   * without notice.
    */
   @FunctionalInterface
   public interface Factory {

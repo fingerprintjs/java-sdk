@@ -1038,6 +1038,9 @@ public class ApiClient extends JavaTimeFormatter {
   /**
    * Invoke API by sending HTTP request with the given options.
    *
+   * <p>Used by generated API classes. This method is not part of the public API and may change
+   * without notice.
+   *
    * @param <T> Type
    * @param operation The qualified name of the operation
    * @param path The sub-path of the HTTP URL

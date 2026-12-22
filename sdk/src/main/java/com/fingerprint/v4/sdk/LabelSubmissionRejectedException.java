@@ -60,6 +60,9 @@ public class LabelSubmissionRejectedException extends ApiException {
   /**
    * Create the exception for an error response, for use as an {@link ApiException.Factory}.
    *
+   * <p>Used by generated API classes. This method is not part of the public API and may change
+   * without notice.
+   *
    * @param response The HTTP response, with its entity already buffered
    * @param message The exception message
    * @param responseBody The response body, or {@code null} if there is none
