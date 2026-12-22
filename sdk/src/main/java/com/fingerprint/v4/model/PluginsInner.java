@@ -30,7 +30,7 @@ import java.util.Objects;
 })
 @JsonTypeName("Plugins_inner")
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class PluginsInner {
   public static final String JSON_PROPERTY_NAME = "name";

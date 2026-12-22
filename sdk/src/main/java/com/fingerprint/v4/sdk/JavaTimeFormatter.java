@@ -21,7 +21,7 @@ import java.time.format.DateTimeParseException;
  * It's generated for java clients when {@code AbstractJavaCodegen#dateLibrary} specified as {@code java8}.
  */
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class JavaTimeFormatter {
   private DateTimeFormatter offsetDateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME;

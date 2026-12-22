@@ -30,7 +30,7 @@ import java.util.Objects;
   Velocity.JSON_PROPERTY_DISTINCT_VISITOR_ID_BY_LINKED_ID
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class Velocity {
   public static final String JSON_PROPERTY_DISTINCT_IP = "distinct_ip";

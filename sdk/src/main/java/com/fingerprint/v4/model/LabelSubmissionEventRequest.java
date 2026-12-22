@@ -27,7 +27,7 @@ import java.util.Objects;
   LabelSubmissionEventRequest.JSON_PROPERTY_LABELS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionEventRequest {
   public static final String JSON_PROPERTY_EVENT_ID = "event_id";

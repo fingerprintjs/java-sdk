@@ -26,7 +26,7 @@ import java.util.Objects;
   VelocityData.JSON_PROPERTY_24HOURS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class VelocityData {
   public static final String JSON_PROPERTY_5MINUTES = "5_minutes";

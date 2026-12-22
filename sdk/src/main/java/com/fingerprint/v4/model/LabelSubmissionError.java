@@ -25,7 +25,7 @@ import java.util.Objects;
   LabelSubmissionError.JSON_PROPERTY_MESSAGE
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionError {
   public static final String JSON_PROPERTY_CODE = "code";

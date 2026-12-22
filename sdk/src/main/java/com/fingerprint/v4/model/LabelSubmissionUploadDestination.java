@@ -31,7 +31,7 @@ import java.util.Objects;
   LabelSubmissionUploadDestination.JSON_PROPERTY_UPLOAD_HEADERS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class LabelSubmissionUploadDestination {
   public static final String JSON_PROPERTY_SOURCE_ID = "source_id";

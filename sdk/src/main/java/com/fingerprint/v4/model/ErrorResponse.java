@@ -22,7 +22,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({ErrorResponse.JSON_PROPERTY_ERROR})
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class ErrorResponse {
   public static final String JSON_PROPERTY_ERROR = "error";

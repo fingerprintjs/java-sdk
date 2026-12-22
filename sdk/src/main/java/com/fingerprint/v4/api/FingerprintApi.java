@@ -11,6 +11,7 @@ import com.fingerprint.v4.model.LabelSubmissionBulkRequest;
 import com.fingerprint.v4.model.LabelSubmissionBulkResult;
 import com.fingerprint.v4.model.LabelSubmissionEventRequest;
 import com.fingerprint.v4.model.LabelSubmissionEventResult;
+import com.fingerprint.v4.model.LabelSubmissionRejectedError;
 import com.fingerprint.v4.model.LabelSubmissionSearch;
 import com.fingerprint.v4.model.LabelSubmissionStatus;
 import com.fingerprint.v4.model.LabelSubmissionUploadDestination;
@@ -26,6 +27,7 @@ import com.fingerprint.v4.sdk.ApiClient;
 import com.fingerprint.v4.sdk.ApiException;
 import com.fingerprint.v4.sdk.ApiResponse;
 import com.fingerprint.v4.sdk.Configuration;
+import com.fingerprint.v4.sdk.LabelSubmissionRejectedException;
 import com.fingerprint.v4.sdk.Pair;
 import com.fingerprint.v4.sdk.Region;
 import jakarta.ws.rs.core.GenericType;
@@ -36,7 +38,7 @@ import java.util.List;
 import java.util.Map;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class FingerprintApi {
   public static final String INTEGRATION_INFO = "fingerprint-pro-server-java-sdk/8.10.0";
@@ -1798,6 +1800,7 @@ public class FingerprintApi {
    * @param labelSubmissionBulkRequest  (required)
    * @return LabelSubmissionBulkResult
    * @throws ApiException if fails to make API call
+   * @throws LabelSubmissionRejectedException if the API responds with HTTP 422 and a {@link LabelSubmissionRejectedError} body
    * @http.response.details
    * <table summary="Response Details" border="1">
    * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1815,12 +1818,16 @@ public class FingerprintApi {
     return submitBulkFraudLabelsWithHttpInfo(labelSubmissionBulkRequest).getData();
   }
 
+  private static final Map<Integer, ApiException.Factory> SUBMIT_BULK_FRAUD_LABELS_ERROR_FACTORIES =
+      Map.of(422, LabelSubmissionRejectedException::create);
+
   /**
    * Submit a batch of Fraud Labels
    * Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload.
    * @param labelSubmissionBulkRequest  (required)
    * @return ApiResponse<LabelSubmissionBulkResult>
    * @throws ApiException if fails to make API call
+   * @throws LabelSubmissionRejectedException if the API responds with HTTP 422 and a {@link LabelSubmissionRejectedError} body
    * @http.response.details
    * <table summary="Response Details" border="1">
    * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1875,7 +1882,8 @@ public class FingerprintApi {
         localVarContentType,
         localVarAuthNames,
         localVarReturnType,
-        false);
+        false,
+        SUBMIT_BULK_FRAUD_LABELS_ERROR_FACTORIES);
   }
 
   /**
@@ -1884,6 +1892,7 @@ public class FingerprintApi {
    * @param labelSubmissionEventRequest  (required)
    * @return LabelSubmissionEventResult
    * @throws ApiException if fails to make API call
+   * @throws LabelSubmissionRejectedException if the API responds with HTTP 422 and a {@link LabelSubmissionRejectedError} body
    * @http.response.details
    * <table summary="Response Details" border="1">
    * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1902,12 +1911,17 @@ public class FingerprintApi {
     return submitEventFraudLabelsWithHttpInfo(labelSubmissionEventRequest).getData();
   }
 
+  private static final Map<Integer, ApiException.Factory>
+      SUBMIT_EVENT_FRAUD_LABELS_ERROR_FACTORIES =
+          Map.of(422, LabelSubmissionRejectedException::create);
+
   /**
    * Submit Fraud Labels for an event
    * Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why.
    * @param labelSubmissionEventRequest  (required)
    * @return ApiResponse<LabelSubmissionEventResult>
    * @throws ApiException if fails to make API call
+   * @throws LabelSubmissionRejectedException if the API responds with HTTP 422 and a {@link LabelSubmissionRejectedError} body
    * @http.response.details
    * <table summary="Response Details" border="1">
    * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1963,7 +1977,8 @@ public class FingerprintApi {
         localVarContentType,
         localVarAuthNames,
         localVarReturnType,
-        false);
+        false,
+        SUBMIT_EVENT_FRAUD_LABELS_ERROR_FACTORIES);
   }
 
   /**

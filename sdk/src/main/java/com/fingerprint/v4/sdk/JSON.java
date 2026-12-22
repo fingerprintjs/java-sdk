@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class JSON implements ContextResolver<ObjectMapper> {
   private ObjectMapper mapper;

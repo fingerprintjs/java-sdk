@@ -26,7 +26,7 @@ import java.util.Objects;
   TouchSupport.JSON_PROPERTY_MAX_TOUCH_POINTS
 })
 @jakarta.annotation.Generated(
-    value = "org.openapitools.codegen.languages.JavaClientCodegen",
+    value = "com.fingerprint.codegen.FingerprintJavaClientCodegen",
     comments = "Generator version: 7.24.0")
 public class TouchSupport {
   public static final String JSON_PROPERTY_TOUCH_EVENT = "touch_event";
