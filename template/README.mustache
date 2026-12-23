@@ -296,6 +296,54 @@ class WebhookController {
     }
 }
 ```
+
+## Fraud Labels
+
+Use `submitEventFraudLabels` to apply or remove Fraud Labels on a single event. The event must be no more than 30 days old.
+
+```java
+package com.fingerprint.example;
+
+import com.fingerprint.v4.api.FingerprintApi;
+import com.fingerprint.v4.model.LabelSubmissionEventRequest;
+import com.fingerprint.v4.model.LabelSubmissionEventResult;
+import com.fingerprint.v4.model.LabelSubmissionLabel;
+import com.fingerprint.v4.sdk.ApiClient;
+import com.fingerprint.v4.sdk.ApiException;
+import com.fingerprint.v4.sdk.Configuration;
+import com.fingerprint.v4.sdk.LabelSubmissionRejectedException;
+import com.fingerprint.v4.sdk.Region;
+
+public class FraudLabels {
+    public static void main(String... args) {
+        ApiClient client = Configuration.createApiClient("Fingerprint Secret API Key", Region.GLOBAL);
+        FingerprintApi api = new FingerprintApi(client);
+
+        LabelSubmissionEventRequest request = new LabelSubmissionEventRequest()
+                .eventId("<event_id>")
+                .addLabelsItem(new LabelSubmissionLabel().label("payment_fraud").state(true))
+                .addLabelsItem(new LabelSubmissionLabel().label("non_fraud").state(false));
+
+        try {
+            LabelSubmissionEventResult result = api.submitEventFraudLabels(request);
+            // `applied` if the labels were stored, `unchanged` if the event already had them
+            System.out.println("Submission " + result.getSourceId() + ": " + result.getStatus());
+        } catch (LabelSubmissionRejectedException e) {
+            // 422: nothing was stored, the reasons are keyed by event ID
+            e.getLabelSubmissionRejectedError().getLabelSubmissionErrors().forEach((eventId, errors) ->
+                    errors.forEach(error ->
+                            System.err.println("Rejected " + eventId + ": " + error.getCode() + " - " + error.getMessage())));
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FingerprintApi.submitEventFraudLabels: " + e.getMessage());
+        }
+    }
+}
+```
+
+To label many events at once, or events that are more than 30 days old, use `submitBulkFraudLabels` or upload a CSV file with `startFraudLabelsUpload`. Both are processed asynchronously. Track their progress with `getLabelSubmission` or list past submissions with `listLabelSubmissions`. See [docs/FingerprintApi.md](docs/FingerprintApi.md#submitBulkFraudLabels) for examples of each method.
+
+> [!WARNING]
+> The Fraud Labels API is exclusively supported for customers on the Enterprise Plan. If you do not have this feature enabled on your subscription, a 403 with the `feature_not_enabled` error code is returned.
 {{#jersey3}}
 
 ## Configure an outbound HTTP proxy
